@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://batjrxlyhqvs4"]
+
+[ext_resource type="PackedScene" uid="uid://dbveckg4qwrdw" path="res://player/ball.tscn" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://boiljc5gvuowo" path="res://player/camera_rig.gd" id="3_g1dw6"]
+
+[node name="Player" type="Node3D"]
+
+[node name="Ball" parent="." node_paths=PackedStringArray("camera_rig") instance=ExtResource("1_oul6g")]
+camera_rig = NodePath("../SpringArm3D")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9025852, 0.4305111, 0, -0.4305111, 0.9025852, 0, 0, 0)
+collision_mask = 0
+spring_length = 15.0
+script = ExtResource("3_g1dw6")
+touch_senstivity = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+current = true
+
+[node name="SeeThroughBeam" type="RayCast3D" parent="SpringArm3D"]

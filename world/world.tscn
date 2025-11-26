@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3 uid="uid://bi4oxs112csf2"]
+
+[ext_resource type="PackedScene" uid="uid://batjrxlyhqvs4" path="res://player/player.tscn" id="1_6xmxd"]
+[ext_resource type="PackedScene" uid="uid://cr6hl6pm6kr1x" path="res://ui/debug_ui.tscn" id="2_tcf2h"]
+[ext_resource type="PackedScene" uid="uid://b02ktp284lf8w" path="res://chunks/straight/chunk_straight_01.tscn" id="3_4717r"]
+[ext_resource type="PackedScene" uid="uid://b1c2jesuy7wne" path="res://chunks/cylinder/chunk_pipe_01.tscn" id="4_h5o24"]
+[ext_resource type="PackedScene" uid="uid://dc2cdf663um36" path="res://chunks/special/fallzone.tscn" id="5_mmdvd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5o24"]
+resource_local_to_scene = true
+transparency = 4
+depth_draw_mode = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_mmdvd"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_h5o24")
+size = Vector3(4, 0.2, 20)
+
+[node name="World" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.49999994, 0.8660254, 0, -0.8660254, 0.49999994, 0, 10, 20)
+
+[node name="Player" parent="." instance=ExtResource("1_6xmxd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="Ball" parent="Player" index="0" node_paths=PackedStringArray("camera_rig", "debug_label")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+camera_rig = NodePath("../SpringArm3D")
+debug_label = NodePath("../../DebugUI/GyroLabel")
+
+[node name="DebugUI" parent="." instance=ExtResource("2_tcf2h")]
+
+[node name="Track" type="Node3D" parent="."]
+
+[node name="ChunkStraight01" parent="Track" instance=ExtResource("3_4717r")]
+
+[node name="ChunkStraight03" parent="Track" instance=ExtResource("3_4717r")]
+transform = Transform3D(-4.710403e-08, -0.34202012, 0.9396926, -1.2869792e-09, 0.9396926, 0.34202012, -1, 0, -4.656613e-08, 10.5, 6.5, -38)
+
+[node name="ChunkStraight04" parent="Track" instance=ExtResource("3_4717r")]
+transform = Transform3D(-4.710403e-08, -0.34202012, 0.9396926, -1.2869792e-09, 0.9396926, 0.34202012, -1, 0, -4.656613e-08, 10.5, 6.5, -32.5)
+
+[node name="ChunkStraight05" parent="Track" instance=ExtResource("3_4717r")]
+transform = Transform3D(1, 0, 0, 0, 0.9114032, -0.41151434, 0, 0.41151428, 0.9114033, 28.5, 1, -30)
+
+[node name="ChunkStraight06" parent="Track" instance=ExtResource("3_4717r")]
+transform = Transform3D(-0.99999994, -3.9689112e-08, -7.789426e-08, 0, 0.8910065, -0.45399052, 8.742277e-08, -0.45399052, -0.8910065, 28.5, 1, -10)
+
+[node name="ChunkStraight07" parent="Track" instance=ExtResource("3_4717r")]
+transform = Transform3D(-4.3711385e-08, 0.45399052, 0.8910065, 0, 0.8910065, -0.45399052, -0.99999994, -1.9844556e-08, -3.894713e-08, 19.5, 6, 3.5)
+
+[node name="ChunkStraight08" parent="Track" instance=ExtResource("3_4717r")]
+transform = Transform3D(-3.7855173e-08, -0.052335948, 0.9986297, -2.1855696e-08, 0.9986297, 0.052335948, -0.99999994, -1.9844558e-08, -3.8947135e-08, -2.5, 11, 3.5)
+
+[node name="ChunkPipe01" parent="Track" instance=ExtResource("4_h5o24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22207355, 2.96346, -35.892544)
+
+[node name="ChunkStraight02" parent="Track" instance=ExtResource("3_4717r")]
+transform = Transform3D(1, 0, 0, 0, 0.9816271, -0.19080898, 0, 0.19080898, 0.9816271, 0.42, 2.12, -18.5)
+
+[node name="Mesh" parent="Track/ChunkStraight02" index="0"]
+mesh = SubResource("BoxMesh_mmdvd")
+
+[node name="Fallzone" parent="." instance=ExtResource("5_mmdvd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[editable path="Player"]
+[editable path="DebugUI"]
+[editable path="Track/ChunkStraight02"]

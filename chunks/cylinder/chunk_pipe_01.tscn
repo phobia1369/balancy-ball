@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://b1c2jesuy7wne"]
+
+[ext_resource type="Material" uid="uid://bubhb676lbqyl" path="res://chunks/materials/plank_material.tres" id="1_rvo4j"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sw0oo"]
+material = ExtResource("1_rvo4j")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 15.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rvo4j"]
+height = 15.0
+radius = 1.0
+
+[node name="ChunkPipe01" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_sw0oo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_rvo4j")

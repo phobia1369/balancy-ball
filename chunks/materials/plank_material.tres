@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bubhb676lbqyl"]
+
+[resource]
+resource_local_to_scene = true
+transparency = 4
+depth_draw_mode = 1

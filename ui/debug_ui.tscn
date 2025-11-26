@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cr6hl6pm6kr1x"]
+
+[node name="DebugUI" type="CanvasLayer"]
+
+[node name="GyroLabel" type="Label" parent="."]
+offset_left = 41.0
+offset_top = 34.0
+offset_right = 314.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 36
+text = "Debug Mode"

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dc2cdf663um36"]
+
+[ext_resource type="Script" uid="uid://cedppw4cpa8wy" path="res://chunks/special/fallzone.gd" id="1_msd8m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_34al1"]
+size = Vector3(5000, 10, 5000)
+
+[node name="Fallzone" type="Area3D"]
+collision_mask = 2
+script = ExtResource("1_msd8m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_34al1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
